@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noir Luxe | Ekskluzywna Czekolada Rzemieślnicza</title>
+    <meta name="description"
+        content="Odkryj Noir Luxe – synonim luksusu w świecie czekolady. Ręcznie tworzone arcydzieła z najrzadszych ziaren kakao.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav">
+            <a href="#" class="logo">NOIR <span>LUXE</span></a>
+            <nav class="nav-links">
+                <a href="#kolekcja">Kolekcja</a>
+                <a href="#rzemioslo">Rzemiosło</a>
+                <a href="#opinie">Opinie</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+            <div class="nav-actions" style="display: flex; align-items: center;">
+                <a href="#kup-teraz" class="btn">Sklep</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Przełącz motyw">☀</button>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Icons
+        const iconSun = '☀';
+        const iconMoon = '🌙';
+
+        toggleBtn.addEventListener('click', () => {
+            if (html.getAttribute('data-theme') === 'light') {
+                html.removeAttribute('data-theme');
+                toggleBtn.innerHTML = iconSun;
+            } else {
+                html.setAttribute('data-theme', 'light');
+                toggleBtn.innerHTML = iconMoon;
+            }
+        });
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-sequence">
+            <canvas id="hero-canvas"></canvas>
+        </div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Smak Czystego Luksusu</h1>
+            <p class="hero-subtitle">Ręcznie tworzona czekolada dla koneserów doskonałości.</p>
+            <a href="#odkryj" class="btn">Odkryj Kolekcję</a>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        const frameCount = 80;
+        const images = [];
+        const imagePath = 'hero/czekolada/';
+        const imagePrefix = 'Smooth_cinematic_transition_202602012221_r60_';
+
+        // Resize canvas
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Preload images
+        let imagesLoaded = 0;
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            const paddedIndex = i.toString().padStart(3, '0');
+            img.src = `${imagePath}${imagePrefix}${paddedIndex}.jpg`;
+            img.onload = () => {
+                imagesLoaded++;
+                if (imagesLoaded === 1) { // Draw first frame immediately
+                    renderFrame(0);
+                }
+            };
+            images.push(img);
+        }
+
+        let currentFrame = 0;
+        let lastTime = 0;
+        const fps = 20; // Slowing down from 30 to 20 for a more cinematic, luxurious feel
+        const interval = 1000 / fps;
+
+        function renderFrame(index) {
+            if (images[index] && images[index].complete) {
+                // Draw image with 'cover' fit
+                const img = images[index];
+                const ratio = Math.max(canvas.width / img.width, canvas.height / img.height);
+                const x = (canvas.width - img.width * ratio) / 2;
+                const y = (canvas.height - img.height * ratio) / 2;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, img.width, img.height, x, y, img.width * ratio, img.height * ratio);
+            }
+        }
+
+        function animate(timestamp) {
+            if (timestamp - lastTime > interval) {
+                renderFrame(currentFrame);
+                currentFrame = (currentFrame + 1) % frameCount;
+                lastTime = timestamp;
+            }
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+    </script>
+
+    <!-- Craftsmanship / Features Section -->
+    <section id="rzemioslo" class="features">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h2>Mistrzowskie Rzemiosło</h2>
+                    <p>W Noir Luxe tworzenie czekolady to sztuka, która wymaga czasu, cierpliwości i absolutnego
+                        oddania. Każda tabliczka jest hołdem dla tradycji.</p>
+
+                    <div class="feature-highlights" style="margin-top: 2rem; display: grid; gap: 1.5rem;">
+                        <div class="highlight-item">
+                            <h3>Ręcznie Tworzone w Małych Partiach</h3>
+                            <p>Nie wierzymy w masową produkcję. Każda seria jest limitowana, numerowana i tworzona
+                                ręcznie, co gwarantuje, że każda kostka jest idealna.</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h3>Etycznie Pozyskiwane Kakao</h3>
+                            <p>Współpracujemy bezpośrednio z plantatorami w Wenezueli i Ekwadorze, płacąc powyżej stawek
+                                Fair Trade. Chronimy dziedzictwo rzadkich odmian kakaowca.</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h3>Czysta Rozkosz</h3>
+                            <p>Bez zbędnych dodatków. Tylko kakao, masło kakaowe, trzcinowy cukier i 24-karatowe złoto.
+                                Smak, który zniewala zmysły.</p>
+                        </div>
+                    </div>
+                    <br>
+                    <a href="#wiecej" class="btn">Poznaj Nasz Proces</a>
+                </div>
+                <div class="feature-image">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <img src="assets/craftsmanship.png" alt="Mistrz Cukiernictwa Tworzący Czekoladę">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="opinie" class="testimonials">
+        <div class="container">
+            <h2>Głosy Koneserów</h2>
+            <div class="testimonial-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"To nie jest po prostu czekolada. To doświadczenie, które zmienia
+                        definicję smaku. Głęboka, aksamitna tekstura i nuty, których nie znajdziesz nigdzie indziej."
+                    </p>
+                    <p class="testimonial-author">— Aleksandra W., Sommelier Czekolady</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Absolutny majstersztyk. Opakowanie, zapach, a wreszcie ten
+                        niepowtarzalny smak. Noir Luxe to idealny prezent dla kogoś, kto ma już wszystko."</p>
+                    <p class="testimonial-author">— Marek K., Krytyk Kulinarny</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Czekolada, która wymaga chwili ciszy. Złożoność smaków jest
+                        oszałamiająca – od owocowych nut po głęboki, ziemisty finisz."</p>
+                    <p class="testimonial-author">— Joanna D., Szef Kuchni</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Podaruj Sobie Odrobinę Luksusu</h2>
+            <p>Dołącz do ekskluzywnego grona naszych klientów i zamów limitowaną edycję Noir Luxe Gold.</p>
+            <br>
+            <a href="#zamow" class="btn">Zamów Teraz</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">NOIR <span>LUXE</span></div>
+            <p>&copy; 2026 Noir Luxe. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
